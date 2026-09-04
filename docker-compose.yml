@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nawi_postgres
+    environment:
+      POSTGRES_DB: nawi_smarttest
+      POSTGRES_USER: nawi_user
+      POSTGRES_PASSWORD: nawi_secure_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nawi_user -d nawi_smarttest"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nawi_backend
+    environment:
+      - DATABASE_URL=postgresql://nawi_user:nawi_secure_password_2026@postgres:5432/nawi_smarttest
+      - SECRET_KEY=sih26035_nawi_smarttest_super_secure_jwt_secret_key_2026
+      - API_V1_STR=/api/v1
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nawi_frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  backend_uploads:

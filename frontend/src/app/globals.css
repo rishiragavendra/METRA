@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas-bg: #E7EDF3;
+  --surface-main: #F6F8FA;
+  --surface-secondary: #EDF2F7;
+  --surface-card: #FFFFFF;
+  --sidebar-bg: #101B2D;
+  --hero-bg: #18283D;
+  --hero-secondary: #223650;
+  --border-color: #CAD5E2;
+  --accent-primary: #2563EB;
+  --accent-teal: #0F9F95;
+  --semantic-success: #159A72;
+  --semantic-warning: #D89018;
+  --semantic-critical: #C94B4B;
+  --semantic-integrity: #7657C7;
+  --text-primary: #172235;
+  --text-secondary: #52647A;
+  --text-muted: #8491A3;
+}
+
+body {
+  color: var(--text-primary);
+  background: var(--canvas-bg);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Precision Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E7EDF3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CAD5E2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8491A3;
+}
+
+/* Metrological Blueprint Grid Pattern */
+.bg-grid-blueprint {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+}
+
+.bg-grid-navy {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Surfaces & Panels */
+.panel-card {
+  background-color: #FFFFFF;
+  border: 1px solid #CAD5E2;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(16, 27, 45, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-card-hover:hover {
+  border-color: #93C5FD;
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.08);
+  transform: translateY(-1px);
+}
+
+.panel-surface {
+  background-color: #F6F8FA;
+  border: 1px solid #CAD5E2;
+  border-radius: 0.5rem;
+}
+
+.panel-inset {
+  background-color: #EDF2F7;
+  border: 1px solid #CAD5E2;
+  border-radius: 0.5rem;
+}
+
+.panel-navy {
+  background-color: #18283D;
+  border: 1px solid #223650;
+  border-radius: 0.5rem;
+  color: #F6F8FA;
+}
+
+/* Enterprise Data Tables */
+.metra-table {
+  width: 100%;
+  font-size: 0.75rem;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.metra-table thead {
+  background-color: #F6F8FA;
+  color: #52647A;
+  font-size: 0.675rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #CAD5E2;
+}
+
+.metra-table th {
+  padding: 0.65rem 0.85rem;
+}
+
+.metra-table td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid #EDF2F7;
+  color: #172235;
+  transition: background-color 0.15s ease;
+}
+
+.metra-table tr:hover td {
+  background-color: #F6F8FA;
+  color: #172235;
+}
+
+/* Precision Form Inputs */
+.metra-input {
+  background-color: #FFFFFF;
+  border: 1px solid #CAD5E2;
+  color: #172235;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.metra-input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.metra-select {
+  background-color: #FFFFFF;
+  border: 1px solid #CAD5E2;
+  color: #172235;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.metra-select:focus {
+  border-color: #2563EB;
+}
+
+/* Micro-Interaction Button Presses */
+button:active, a:active {
+  transform: scale(0.985);
+  transition: transform 0.08s ease-out;
+}
+
+/* Status Badges */
+.badge-blocked, .badge-notfit, .badge-critical {
+  background-color: #FDECEC;
+  color: #C94B4B;
+  border: 1px solid #FCA5A5;
+}
+
+.badge-flagged, .badge-warning {
+  background-color: #FEF7EB;
+  color: #D89018;
+  border: 1px solid #FCD34D;
+}
+
+.badge-review {
+  background-color: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FDBA74;
+}
+
+.badge-mismatch, .badge-integrity {
+  background-color: #F3EEFE;
+  color: #7657C7;
+  border: 1px solid #C4B5FD;
+}
+
+.badge-fit, .badge-success {
+  background-color: #E8F7F0;
+  color: #159A72;
+  border: 1px solid #6EE7B7;
+}
+
+.badge-teal, .badge-metra {
+  background-color: #E6F7F6;
+  color: #0F9F95;
+  border: 1px solid #99E2DC;
+}
+
+.badge-blue, .badge-info {
+  background-color: #EBF2FF;
+  color: #2563EB;
+  border: 1px solid #93C5FD;
+}
+
+.badge-neutral {
+  background-color: #EDF2F7;
+  color: #52647A;
+  border: 1px solid #CAD5E2;
+}
+
+/* Live Animated Pulse Indicators */
+.pulse-dot-emerald {
+  box-shadow: 0 0 0 0 rgba(21, 154, 114, 0.7);
+  animation: pulseEmerald 2s infinite;
+}
+
+@keyframes pulseEmerald {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(21, 154, 114, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(21, 154, 114, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(21, 154, 114, 0);
+  }
+}
+
+.pulse-dot-teal {
+  box-shadow: 0 0 0 0 rgba(15, 159, 149, 0.7);
+  animation: pulseTeal 2s infinite;
+}
+
+@keyframes pulseTeal {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(15, 159, 149, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(15, 159, 149, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(15, 159, 149, 0);
+  }
+}
+
+.drawer-enter {
+  animation: drawerSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerSlide {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

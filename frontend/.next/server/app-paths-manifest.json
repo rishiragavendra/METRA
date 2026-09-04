@@ -1,0 +1,22 @@
+{
+  "/page": "app/page.js",
+  "/operations/page": "app/operations/page.js",
+  "/instruments/page": "app/instruments/page.js",
+  "/instruments/new/page": "app/instruments/new/page.js",
+  "/instruments/[id]/page": "app/instruments/[id]/page.js",
+  "/factory-tests/page": "app/factory-tests/page.js",
+  "/lab-tests/[id]/page": "app/lab-tests/[id]/page.js",
+  "/lab-tests/page": "app/lab-tests/page.js",
+  "/rules/page": "app/rules/page.js",
+  "/rules/sandbox/page": "app/rules/sandbox/page.js",
+  "/evidence/page": "app/evidence/page.js",
+  "/reports/page": "app/reports/page.js",
+  "/edge-cases/page": "app/edge-cases/page.js",
+  "/reports/verify/[id]/page": "app/reports/verify/[id]/page.js",
+  "/digital-handoff/page": "app/digital-handoff/page.js",
+  "/quality-intelligence/page": "app/quality-intelligence/page.js",
+  "/risk-investigations/page": "app/risk-investigations/page.js",
+  "/users/page": "app/users/page.js",
+  "/audit-trail/page": "app/audit-trail/page.js",
+  "/settings/page": "app/settings/page.js"
+}
