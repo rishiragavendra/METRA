@@ -1,5 +1,13 @@
 # NAWI SMARTTEST — SIH26035
 
+Weighing-instrument testing without the spreadsheets, built for Smart India Hackathon 2026.
+
+[![METRA operations overview](docs/preview.jpg)](https://metra-nawi.vercel.app)
+
+**Live:** https://metra-nawi.vercel.app
+
+The live demo runs on made-up data and resets now and then. The company, laboratory and people names in it are sample data only, not real test records.
+
 > **Smart India Hackathon 2026 — Problem Statement SIH26035**  
 > **Development of a Software Program/Application for Generation of Test Reports for Non-Automatic Weighing Instruments (NAWI) as per OIML Recommendation R-76**
 
